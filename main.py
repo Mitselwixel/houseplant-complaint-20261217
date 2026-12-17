@@ -10,6 +10,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: one line, 1-160 UTF-8 characters.
+    assert 1 <= len(LINE) <= 160 and "\n" not in LINE
     os.umask(0o022)
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, mode=0o755, exist_ok=True)
